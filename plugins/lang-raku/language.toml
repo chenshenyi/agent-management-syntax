@@ -1,0 +1,1 @@
+extensions = ["raku", "rakumod", "rakutest", "rakudoc", "p6", "pm6"]

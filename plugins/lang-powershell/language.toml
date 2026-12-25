@@ -1,0 +1,2 @@
+names = ["powershell", "pwsh"]
+extensions = ["ps1", "psm1", "psd1"]

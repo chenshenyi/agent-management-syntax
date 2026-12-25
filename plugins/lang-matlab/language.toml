@@ -1,0 +1,7 @@
+names = ["matlab"]
+# .m 歸 Objective-C；這裡只認 markdown 標的 matlab
+extensions = ["matlab"]
+
+# 沒有自己規則的副檔名借用引擎內建的哪一種
+[like]
+matlab = "m"

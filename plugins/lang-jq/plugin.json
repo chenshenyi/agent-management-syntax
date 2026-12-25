@@ -1,0 +1,24 @@
+{
+  "protocol": 2,
+  "name": "lang-jq",
+  "title": "jq",
+  "description": "Syntax highlighting for jq",
+  "version": "0.1.0",
+  "tags": [
+    "Syntax highlighting"
+  ],
+  "locales": {
+    "zh-Hant": "locales/zh-Hant.toml",
+    "zh-Hans": "locales/zh-Hans.toml"
+  },
+  "level": "data",
+  "language": "language.toml",
+  "requires": [
+    {
+      "name": "highlight"
+    }
+  ],
+  "contributes": [
+    "language"
+  ]
+}

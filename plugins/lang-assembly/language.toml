@@ -1,0 +1,2 @@
+names = ["assembly", "asm"]
+extensions = ["asm", "s"]

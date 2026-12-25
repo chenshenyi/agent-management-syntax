@@ -1,0 +1,2 @@
+names = ["verilog", "systemverilog"]
+extensions = ["v", "vh", "sv", "svh"]

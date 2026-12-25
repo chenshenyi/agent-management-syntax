@@ -1,0 +1,24 @@
+{
+  "protocol": 2,
+  "name": "lang-hlsl",
+  "title": "HLSL",
+  "description": "Syntax highlighting for HLSL",
+  "version": "0.1.0",
+  "tags": [
+    "Syntax highlighting"
+  ],
+  "locales": {
+    "zh-Hant": "locales/zh-Hant.toml",
+    "zh-Hans": "locales/zh-Hans.toml"
+  },
+  "level": "data",
+  "language": "language.toml",
+  "requires": [
+    {
+      "name": "highlight"
+    }
+  ],
+  "contributes": [
+    "language"
+  ]
+}

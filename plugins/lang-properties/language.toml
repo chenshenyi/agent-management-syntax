@@ -1,0 +1,17 @@
+extensions = ["properties"]
+
+[[keywords]]
+kind = "comment"
+pattern = '''^\s*[#!].*'''
+
+[[keywords]]
+kind = "key"
+pattern = '''^\s*([^=:#!\s][^=:\s]*)\s*[=:]'''
+
+[[keywords]]
+kind = "boolean"
+pattern = '''\b(?:true|false)\b'''
+
+[[keywords]]
+kind = "digit"
+pattern = '''\b[0-9]+(?:\.[0-9]+)?\b'''

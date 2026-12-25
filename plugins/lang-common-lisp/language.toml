@@ -1,0 +1,2 @@
+names = ["lisp", "common-lisp"]
+extensions = ["lisp", "lsp", "asd"]

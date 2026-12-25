@@ -1,0 +1,24 @@
+{
+  "protocol": 2,
+  "name": "lang-batch",
+  "title": "Batch",
+  "description": "Syntax highlighting for Batch",
+  "version": "0.1.0",
+  "tags": [
+    "Syntax highlighting"
+  ],
+  "locales": {
+    "zh-Hant": "locales/zh-Hant.toml",
+    "zh-Hans": "locales/zh-Hans.toml"
+  },
+  "level": "data",
+  "language": "language.toml",
+  "requires": [
+    {
+      "name": "highlight"
+    }
+  ],
+  "contributes": [
+    "language"
+  ]
+}

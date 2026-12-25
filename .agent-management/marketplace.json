@@ -5,6 +5,46 @@
   },
   "plugins": [
     {
+      "name": "lang-ada",
+      "source": "./plugins/lang-ada",
+      "category": "language",
+      "description": "Syntax highlighting for Ada",
+      "locales": {
+        "zh-Hant": "Ada 的語法上色",
+        "zh-Hans": "Ada 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-assembly",
+      "source": "./plugins/lang-assembly",
+      "category": "language",
+      "description": "Syntax highlighting for Assembly",
+      "locales": {
+        "zh-Hant": "Assembly 的語法上色",
+        "zh-Hans": "Assembly 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-astro",
+      "source": "./plugins/lang-astro",
+      "category": "language",
+      "description": "Syntax highlighting for Astro",
+      "locales": {
+        "zh-Hant": "Astro 的語法上色",
+        "zh-Hans": "Astro 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-batch",
+      "source": "./plugins/lang-batch",
+      "category": "language",
+      "description": "Syntax highlighting for Batch",
+      "locales": {
+        "zh-Hant": "Batch 的語法上色",
+        "zh-Hans": "Batch 的语法高亮"
+      }
+    },
+    {
       "name": "lang-c",
       "source": "./plugins/lang-c",
       "category": "language",
@@ -35,6 +75,26 @@
       }
     },
     {
+      "name": "lang-cobol",
+      "source": "./plugins/lang-cobol",
+      "category": "language",
+      "description": "Syntax highlighting for COBOL",
+      "locales": {
+        "zh-Hant": "COBOL 的語法上色",
+        "zh-Hans": "COBOL 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-common-lisp",
+      "source": "./plugins/lang-common-lisp",
+      "category": "language",
+      "description": "Syntax highlighting for Common Lisp",
+      "locales": {
+        "zh-Hant": "Common Lisp 的語法上色",
+        "zh-Hans": "Common Lisp 的语法高亮"
+      }
+    },
+    {
       "name": "lang-cpp",
       "source": "./plugins/lang-cpp",
       "category": "language",
@@ -42,6 +102,16 @@
       "locales": {
         "zh-Hant": "C++ 的語法上色",
         "zh-Hans": "C++ 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-crystal",
+      "source": "./plugins/lang-crystal",
+      "category": "language",
+      "description": "Syntax highlighting for Crystal",
+      "locales": {
+        "zh-Hant": "Crystal 的語法上色",
+        "zh-Hans": "Crystal 的语法高亮"
       }
     },
     {
@@ -62,6 +132,36 @@
       "locales": {
         "zh-Hant": "CSS 的語法上色",
         "zh-Hans": "CSS 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-csv",
+      "source": "./plugins/lang-csv",
+      "category": "language",
+      "description": "Syntax highlighting for CSV",
+      "locales": {
+        "zh-Hant": "CSV 的語法上色",
+        "zh-Hans": "CSV 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-cue",
+      "source": "./plugins/lang-cue",
+      "category": "language",
+      "description": "Syntax highlighting for CUE",
+      "locales": {
+        "zh-Hant": "CUE 的語法上色",
+        "zh-Hans": "CUE 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-d",
+      "source": "./plugins/lang-d",
+      "category": "language",
+      "description": "Syntax highlighting for D",
+      "locales": {
+        "zh-Hant": "D 的語法上色",
+        "zh-Hans": "D 的语法高亮"
       }
     },
     {
@@ -105,6 +205,16 @@
       }
     },
     {
+      "name": "lang-dotenv",
+      "source": "./plugins/lang-dotenv",
+      "category": "language",
+      "description": "Syntax highlighting for .env",
+      "locales": {
+        "zh-Hant": ".env 的語法上色",
+        "zh-Hans": ".env 的语法高亮"
+      }
+    },
+    {
       "name": "lang-editorconfig",
       "source": "./plugins/lang-editorconfig",
       "category": "language",
@@ -122,6 +232,16 @@
       "locales": {
         "zh-Hant": "Elixir 的語法上色",
         "zh-Hans": "Elixir 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-elm",
+      "source": "./plugins/lang-elm",
+      "category": "language",
+      "description": "Syntax highlighting for Elm",
+      "locales": {
+        "zh-Hant": "Elm 的語法上色",
+        "zh-Hans": "Elm 的语法高亮"
       }
     },
     {
@@ -155,6 +275,26 @@
       }
     },
     {
+      "name": "lang-fsharp",
+      "source": "./plugins/lang-fsharp",
+      "category": "language",
+      "description": "Syntax highlighting for F#",
+      "locales": {
+        "zh-Hant": "F# 的語法上色",
+        "zh-Hans": "F# 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-gdscript",
+      "source": "./plugins/lang-gdscript",
+      "category": "language",
+      "description": "Syntax highlighting for GDScript",
+      "locales": {
+        "zh-Hant": "GDScript 的語法上色",
+        "zh-Hans": "GDScript 的语法高亮"
+      }
+    },
+    {
       "name": "lang-gitattributes",
       "source": "./plugins/lang-gitattributes",
       "category": "language",
@@ -172,6 +312,16 @@
       "locales": {
         "zh-Hant": ".gitignore 的語法上色",
         "zh-Hans": ".gitignore 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-glsl",
+      "source": "./plugins/lang-glsl",
+      "category": "language",
+      "description": "Syntax highlighting for GLSL",
+      "locales": {
+        "zh-Hant": "GLSL 的語法上色",
+        "zh-Hans": "GLSL 的语法高亮"
       }
     },
     {
@@ -215,6 +365,16 @@
       }
     },
     {
+      "name": "lang-haxe",
+      "source": "./plugins/lang-haxe",
+      "category": "language",
+      "description": "Syntax highlighting for Haxe",
+      "locales": {
+        "zh-Hant": "Haxe 的語法上色",
+        "zh-Hans": "Haxe 的语法高亮"
+      }
+    },
+    {
       "name": "lang-hcl",
       "source": "./plugins/lang-hcl",
       "category": "language",
@@ -222,6 +382,16 @@
       "locales": {
         "zh-Hant": "HCL（Terraform） 的語法上色",
         "zh-Hans": "HCL（Terraform） 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-hlsl",
+      "source": "./plugins/lang-hlsl",
+      "category": "language",
+      "description": "Syntax highlighting for HLSL",
+      "locales": {
+        "zh-Hant": "HLSL 的語法上色",
+        "zh-Hans": "HLSL 的语法高亮"
       }
     },
     {
@@ -262,6 +432,16 @@
       "locales": {
         "zh-Hant": "JavaScript 的語法上色",
         "zh-Hans": "JavaScript 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-jq",
+      "source": "./plugins/lang-jq",
+      "category": "language",
+      "description": "Syntax highlighting for jq",
+      "locales": {
+        "zh-Hant": "jq 的語法上色",
+        "zh-Hans": "jq 的语法高亮"
       }
     },
     {
@@ -355,6 +535,16 @@
       }
     },
     {
+      "name": "lang-matlab",
+      "source": "./plugins/lang-matlab",
+      "category": "language",
+      "description": "Syntax highlighting for MATLAB",
+      "locales": {
+        "zh-Hant": "MATLAB 的語法上色",
+        "zh-Hans": "MATLAB 的语法高亮"
+      }
+    },
+    {
       "name": "lang-nim",
       "source": "./plugins/lang-nim",
       "category": "language",
@@ -385,6 +575,16 @@
       }
     },
     {
+      "name": "lang-nushell",
+      "source": "./plugins/lang-nushell",
+      "category": "language",
+      "description": "Syntax highlighting for Nushell",
+      "locales": {
+        "zh-Hant": "Nushell 的語法上色",
+        "zh-Hans": "Nushell 的语法高亮"
+      }
+    },
+    {
       "name": "lang-objective-c",
       "source": "./plugins/lang-objective-c",
       "category": "language",
@@ -405,6 +605,16 @@
       }
     },
     {
+      "name": "lang-pascal",
+      "source": "./plugins/lang-pascal",
+      "category": "language",
+      "description": "Syntax highlighting for Pascal",
+      "locales": {
+        "zh-Hant": "Pascal 的語法上色",
+        "zh-Hans": "Pascal 的语法高亮"
+      }
+    },
+    {
       "name": "lang-perl",
       "source": "./plugins/lang-perl",
       "category": "language",
@@ -422,6 +632,36 @@
       "locales": {
         "zh-Hant": "PHP 的語法上色",
         "zh-Hans": "PHP 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-powershell",
+      "source": "./plugins/lang-powershell",
+      "category": "language",
+      "description": "Syntax highlighting for PowerShell",
+      "locales": {
+        "zh-Hant": "PowerShell 的語法上色",
+        "zh-Hans": "PowerShell 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-prisma",
+      "source": "./plugins/lang-prisma",
+      "category": "language",
+      "description": "Syntax highlighting for Prisma",
+      "locales": {
+        "zh-Hant": "Prisma 的語法上色",
+        "zh-Hans": "Prisma 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-properties",
+      "source": "./plugins/lang-properties",
+      "category": "language",
+      "description": "Syntax highlighting for Java Properties",
+      "locales": {
+        "zh-Hant": "Java Properties 的語法上色",
+        "zh-Hans": "Java Properties 的语法高亮"
       }
     },
     {
@@ -452,6 +692,26 @@
       "locales": {
         "zh-Hant": "R 的語法上色",
         "zh-Hans": "R 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-raku",
+      "source": "./plugins/lang-raku",
+      "category": "language",
+      "description": "Syntax highlighting for Raku",
+      "locales": {
+        "zh-Hant": "Raku 的語法上色",
+        "zh-Hans": "Raku 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-rego",
+      "source": "./plugins/lang-rego",
+      "category": "language",
+      "description": "Syntax highlighting for Rego",
+      "locales": {
+        "zh-Hant": "Rego 的語法上色",
+        "zh-Hans": "Rego 的语法高亮"
       }
     },
     {
@@ -495,6 +755,16 @@
       }
     },
     {
+      "name": "lang-scheme",
+      "source": "./plugins/lang-scheme",
+      "category": "language",
+      "description": "Syntax highlighting for Scheme",
+      "locales": {
+        "zh-Hant": "Scheme 的語法上色",
+        "zh-Hans": "Scheme 的语法高亮"
+      }
+    },
+    {
       "name": "lang-scss",
       "source": "./plugins/lang-scss",
       "category": "language",
@@ -525,6 +795,16 @@
       }
     },
     {
+      "name": "lang-solidity",
+      "source": "./plugins/lang-solidity",
+      "category": "language",
+      "description": "Syntax highlighting for Solidity",
+      "locales": {
+        "zh-Hant": "Solidity 的語法上色",
+        "zh-Hans": "Solidity 的语法高亮"
+      }
+    },
+    {
       "name": "lang-sql",
       "source": "./plugins/lang-sql",
       "category": "language",
@@ -535,6 +815,26 @@
       }
     },
     {
+      "name": "lang-starlark",
+      "source": "./plugins/lang-starlark",
+      "category": "language",
+      "description": "Syntax highlighting for Starlark",
+      "locales": {
+        "zh-Hant": "Starlark 的語法上色",
+        "zh-Hans": "Starlark 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-svelte",
+      "source": "./plugins/lang-svelte",
+      "category": "language",
+      "description": "Syntax highlighting for Svelte",
+      "locales": {
+        "zh-Hant": "Svelte 的語法上色",
+        "zh-Hans": "Svelte 的语法高亮"
+      }
+    },
+    {
       "name": "lang-swift",
       "source": "./plugins/lang-swift",
       "category": "language",
@@ -542,6 +842,16 @@
       "locales": {
         "zh-Hant": "Swift 的語法上色",
         "zh-Hans": "Swift 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-tcl",
+      "source": "./plugins/lang-tcl",
+      "category": "language",
+      "description": "Syntax highlighting for Tcl",
+      "locales": {
+        "zh-Hant": "Tcl 的語法上色",
+        "zh-Hans": "Tcl 的语法高亮"
       }
     },
     {
@@ -562,6 +872,56 @@
       "locales": {
         "zh-Hant": "TypeScript 的語法上色",
         "zh-Hans": "TypeScript 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-verilog",
+      "source": "./plugins/lang-verilog",
+      "category": "language",
+      "description": "Syntax highlighting for Verilog",
+      "locales": {
+        "zh-Hant": "Verilog 的語法上色",
+        "zh-Hans": "Verilog 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-visual-basic",
+      "source": "./plugins/lang-visual-basic",
+      "category": "language",
+      "description": "Syntax highlighting for Visual Basic",
+      "locales": {
+        "zh-Hant": "Visual Basic 的語法上色",
+        "zh-Hans": "Visual Basic 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-vue",
+      "source": "./plugins/lang-vue",
+      "category": "language",
+      "description": "Syntax highlighting for Vue",
+      "locales": {
+        "zh-Hant": "Vue 的語法上色",
+        "zh-Hans": "Vue 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-wat",
+      "source": "./plugins/lang-wat",
+      "category": "language",
+      "description": "Syntax highlighting for WebAssembly Text",
+      "locales": {
+        "zh-Hant": "WebAssembly Text 的語法上色",
+        "zh-Hans": "WebAssembly Text 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-wgsl",
+      "source": "./plugins/lang-wgsl",
+      "category": "language",
+      "description": "Syntax highlighting for WGSL",
+      "locales": {
+        "zh-Hant": "WGSL 的語法上色",
+        "zh-Hans": "WGSL 的语法高亮"
       }
     },
     {

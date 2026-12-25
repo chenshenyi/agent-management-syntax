@@ -1,0 +1,26 @@
+names = ["batch", "bat"]
+extensions = ["bat", "cmd"]
+
+[[keywords]]
+kind = "comment"
+pattern = '''(?i)^\s*@?(?:rem(?:\s.*)?$|::.*)'''
+
+[[keywords]]
+kind = "string"
+pattern = '''"[^"]*"'''
+
+[[keywords]]
+kind = "heading"
+pattern = '''^\s*(:[A-Za-z_][\w.-]*)'''
+
+[[keywords]]
+kind = "reference"
+pattern = '''%[A-Za-z_][\w()]*(?::[^%]*)?%|%%~[A-Za-z]+|%~[A-Za-z]*[0-9]|%%[A-Za-z]|%[0-9*]|![A-Za-z_]\w*!'''
+
+[[keywords]]
+kind = "keyword"
+pattern = '''(?i)\b(?:echo|set|setlocal|endlocal|if|else|for|in|do|goto|call|exit|not|exist|defined|errorlevel|equ|neq|lss|leq|gtr|geq|shift|pause|cd|pushd|popd|copy|move|del|mkdir|rmdir|start|title|type)\b'''
+
+[[keywords]]
+kind = "digit"
+pattern = '''\b[0-9]+(?:\.[0-9]+)?\b'''

@@ -1,0 +1,2 @@
+names = ["dlang"]
+extensions = ["d", "di"]

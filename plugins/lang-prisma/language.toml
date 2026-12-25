@@ -1,0 +1,29 @@
+extensions = ["prisma"]
+
+[[keywords]]
+kind = "comment"
+pattern = '''//.*'''
+
+[[keywords]]
+kind = "string"
+pattern = '''"(?:[^"\\]|\\.)*"'''
+
+[[keywords]]
+kind = "keyword"
+pattern = '''^\s*(model|enum|type|view|datasource|generator)\b'''
+
+[[keywords]]
+kind = "attribute"
+pattern = '''@@?[A-Za-z_][\w.]*'''
+
+[[keywords]]
+kind = "type"
+pattern = '''\b(?:String|Boolean|Int|BigInt|Float|Decimal|DateTime|Json|Bytes|Unsupported)\b'''
+
+[[keywords]]
+kind = "boolean"
+pattern = '''\b(?:true|false)\b'''
+
+[[keywords]]
+kind = "digit"
+pattern = '''\b[0-9]+(?:\.[0-9]+)?\b'''

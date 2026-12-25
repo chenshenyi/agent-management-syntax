@@ -1,0 +1,1 @@
+extensions = ["glsl", "vert", "frag", "geom", "tesc", "tese", "comp"]

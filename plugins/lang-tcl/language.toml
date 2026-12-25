@@ -1,0 +1,2 @@
+names = ["tclsh"]
+extensions = ["tcl", "tk"]

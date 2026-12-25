@@ -1,0 +1,2 @@
+names = ["dotenv"]
+extensions = ["env"]

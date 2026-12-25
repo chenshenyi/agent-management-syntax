@@ -1,0 +1,2 @@
+names = ["wasm"]
+extensions = ["wat", "wast"]

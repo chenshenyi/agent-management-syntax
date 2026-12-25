@@ -1,0 +1,8 @@
+names = ["starlark", "bazel"]
+extensions = ["bzl", "star", "bazel"]
+
+# 沒有自己規則的副檔名借用引擎內建的哪一種
+[like]
+bzl = "py"
+star = "py"
+bazel = "py"

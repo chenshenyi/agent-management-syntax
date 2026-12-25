@@ -1,0 +1,2 @@
+names = ["pascal", "delphi"]
+extensions = ["pas", "dpr", "lpr"]

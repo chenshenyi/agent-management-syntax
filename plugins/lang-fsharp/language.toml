@@ -1,0 +1,2 @@
+names = ["fsharp", "f#"]
+extensions = ["fs", "fsi", "fsx"]

@@ -1,0 +1,2 @@
+names = ["scheme", "racket"]
+extensions = ["scm", "ss", "sld", "rkt", "rktd"]

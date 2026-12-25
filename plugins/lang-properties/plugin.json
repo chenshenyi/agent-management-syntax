@@ -1,0 +1,24 @@
+{
+  "protocol": 2,
+  "name": "lang-properties",
+  "title": "Java Properties",
+  "description": "Syntax highlighting for Java Properties",
+  "version": "0.1.0",
+  "tags": [
+    "Syntax highlighting"
+  ],
+  "locales": {
+    "zh-Hant": "locales/zh-Hant.toml",
+    "zh-Hans": "locales/zh-Hans.toml"
+  },
+  "level": "data",
+  "language": "language.toml",
+  "requires": [
+    {
+      "name": "highlight"
+    }
+  ],
+  "contributes": [
+    "language"
+  ]
+}
