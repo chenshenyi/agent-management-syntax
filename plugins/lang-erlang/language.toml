@@ -1,2 +1,86 @@
+# 規則匯出自 synoptic 3.0.2 的內建語言定義。授權：
+#
+# MIT License
+#
+# Copyright (c) 2024 curlpipe
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
 names = ["erlang"]
 extensions = ["erl", "hrl", "escript"]
+
+[[rules]]
+kind = 'comment'
+pattern = '%.*$'
+
+[[rules]]
+kind = 'attribute'
+pattern = '^\s*(-(?:behaviou?r|callback|compile|define|export(?:_type)?|ifn?def|include(?:_lib)?|module|on_load|opaque|record|spec|type|undef))\b'
+
+[[rules]]
+kind = 'character'
+pattern = '\$(?:\\(?:x\{[\da-fA-F]+\}|x[\da-fA-F]{2}|.)|.)'
+
+[[rules]]
+kind = 'string'
+start = '"'
+end = '"'
+escapable = true
+
+[[rules]]
+kind = 'string'
+start = "'"
+end = "'"
+escapable = true
+
+[[rules]]
+kind = 'macro'
+pattern = '\?\??[A-Za-z_]\w*'
+
+[[rules]]
+kind = 'reference'
+pattern = '#(?:[a-z]\w*)'
+
+[[rules]]
+kind = 'boolean'
+pattern = '\b(?:true|false)\b'
+
+[[rules]]
+kind = 'digit'
+pattern = '\b(?:[0-9][\d_]*#[\da-zA-Z_]+|[0-9][\d_]*(?:\.[\d_]+(?:[eE][+-]?[\d_]+)?)?)\b'
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:after|and|andalso|band|begin|bnot|bor|bsl|bsr|bxor|case|catch|cond|div|else|end|fun|if|let|maybe|not|of|or|orelse|receive|rem|try|when|xor)\b'
+
+[[rules]]
+kind = 'operator'
+pattern = '=:=|=/=|==|/=|=<|>=|\?=|:=|=>|->|<-|<<|>>|\|\||\+\+|--|[+*/<>=!-]'
+
+[[rules]]
+kind = 'namespace'
+pattern = '\b([a-z]\w*):[a-z]\w*'
+
+[[rules]]
+kind = 'reference'
+pattern = '\b[A-Z_]\w*\b'
+
+[[rules]]
+kind = 'function'
+pattern = '\b([A-Za-z_]\w*)\s*\('

@@ -1,8 +1,93 @@
+# 規則匯出自 synoptic 3.0.2 的內建語言定義。授權：
+#
+# MIT License
+#
+# Copyright (c) 2024 curlpipe
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
 names = ["ruby"]
 extensions = ["rb", "gemspec", "rake", "rakefile", "gemfile", "podspec"]
 
-# 沒有自己規則的副檔名借用引擎內建的哪一種
-[like]
-rakefile = "rb"
-gemfile = "rb"
-podspec = "rb"
+[[rules]]
+kind = 'digit'
+pattern = '\b(?:0x[\da-fA-F_]+|0b[01_]+|0o[0-7_]+|\d[\d_]*(?:\.\d[\d_]*)?(?:[eE][+-]?\d[\d_]*)?)(?:r)?i?\b'
+
+[[rules]]
+kind = 'reference'
+pattern = '(?:@@?|\$)[A-Za-z_]\w*'
+
+[[rules]]
+kind = 'namespace'
+pattern = '\b([A-Z]\w*)::'
+
+[[rules]]
+kind = 'operator'
+pattern = '&\.|\.\.\.?|<=>|===|=~|!~|=>|\*\*=?'
+
+[[rules]]
+kind = 'comment'
+pattern = '(#.*)$'
+
+[[rules]]
+kind = 'comment'
+start = '=begin'
+end = '=end'
+
+[[rules]]
+kind = 'string'
+start = '"'
+end = '"'
+escapable = true
+interp_start = '#\{'
+interp_end = '\}'
+
+[[rules]]
+kind = 'string'
+start = "'"
+end = "'"
+escapable = true
+
+[[rules]]
+kind = 'string'
+pattern = '(\:[a-zA-Z_]+)'
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:__ENCODING__|__LINE__|__FILE__|BEGIN|END|alias|and|begin|break|case|class|def|defined?|do|else|elsif|end|ensure|for|if|in|module|next|nil|not|or|redo|rescue|retry|return|self|super|then|undef|unless|until|when|while|yield|extend|include|attr_reader|attr_writer|attr_accessor)\b'
+
+[[rules]]
+kind = 'digit'
+pattern = '\b(\d+\.\d+|\d+)'
+
+[[rules]]
+kind = 'struct'
+pattern = 'class\s+([A-Za-z0-9_]+)'
+
+[[rules]]
+kind = 'operator'
+pattern = '(?:!!|=|\+|\-|\*|[^/](/)[^/]|\+=|\-=|\*=|\\=|==|!=|\?|>=|<=|<|>|&&|\|\||!|&|\||\^|%)'
+
+[[rules]]
+kind = 'boolean'
+pattern = '(?:\b(true)\b|\b(false)\b)'
+
+[[rules]]
+kind = 'function'
+pattern = '(?:def\s+([a-z_][A-Za-z0-9_]*)|^\s*([a-z_][A-Za-z0-9_]*)\s+[^=]|\.([a-z_][A-Za-z0-9_\?!]*)\s*|\b([a-z_][A-Za-z0-9_\?!]*)\s*\()'

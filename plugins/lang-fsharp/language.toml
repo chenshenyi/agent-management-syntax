@@ -1,2 +1,91 @@
+# 規則匯出自 synoptic 3.0.2 的內建語言定義。授權：
+#
+# MIT License
+#
+# Copyright (c) 2024 curlpipe
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
 names = ["fsharp", "f#"]
 extensions = ["fs", "fsi", "fsx"]
+
+[[rules]]
+kind = 'comment'
+start = '\(\*'
+end = '\*\)'
+
+[[rules]]
+kind = 'comment'
+pattern = '//.*$'
+
+[[rules]]
+kind = 'attribute'
+start = '\[<'
+end = '>\]'
+
+[[rules]]
+kind = 'string'
+start = '"""'
+end = '"""'
+
+[[rules]]
+kind = 'string'
+start = '\$"'
+end = '"'
+escapable = true
+interp_start = '\{'
+interp_end = '\}'
+
+[[rules]]
+kind = 'string'
+start = '"'
+end = '"'
+escapable = true
+
+[[rules]]
+kind = 'character'
+pattern = "'(?:[^'\\\\]|\\\\.)'"
+
+[[rules]]
+kind = 'reference'
+pattern = "'\\p{L}\\w*"
+
+[[rules]]
+kind = 'boolean'
+pattern = '\b(?:true|false)\b'
+
+[[rules]]
+kind = 'digit'
+pattern = '(?i)\b(?:0x[\da-f_]+|0o[0-7_]+|0b[01_]+|\d[\d_]*(?:\.[\d_]+)?(?:e[+-]?[\d_]+)?)(?:uy|us|ul|un|u|y|s|l|n|f|m)?\b'
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:abstract|and|as|assert|base|class|default|delegate|do|done|downcast|downto|elif|else|end|exception|extern|finally|for|fun|function|if|in|inherit|inline|interface|internal|lazy|let|match|member|module|mutable|namespace|new|null|of|open|override|private|public|rec|return|static|struct|then|to|try|type|upcast|use|val|when|while|with|yield)\b'
+
+[[rules]]
+kind = 'operator'
+pattern = '\|>+|<+\||>>|<<|->|<-|::|<>|&&|\|\||[=+*/%@^<>|-]'
+
+[[rules]]
+kind = 'struct'
+pattern = '\b(?:type|exception)\s+([A-Za-z_]\w*)'
+
+[[rules]]
+kind = 'function'
+pattern = '\blet(?:\s+rec|\s+inline)?\s+([a-z_]\w*)\s+(?:[a-z_]|\()'

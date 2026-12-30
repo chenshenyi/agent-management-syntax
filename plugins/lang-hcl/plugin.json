@@ -1,9 +1,9 @@
 {
-  "protocol": 2,
+  "protocol": 4,
   "name": "lang-hcl",
   "title": "HCL (Terraform)",
   "description": "Syntax highlighting for HCL (Terraform)",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "tags": [
     "Syntax highlighting"
   ],

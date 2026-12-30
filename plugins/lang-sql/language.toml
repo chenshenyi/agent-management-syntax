@@ -1,1 +1,88 @@
+# 規則匯出自 synoptic 3.0.2 的內建語言定義。授權：
+#
+# MIT License
+#
+# Copyright (c) 2024 curlpipe
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
 extensions = ["sql"]
+
+[[rules]]
+kind = 'comment'
+start = '/\*'
+end = '\*/'
+
+[[rules]]
+kind = 'string'
+start = '\$\$'
+end = '\$\$'
+
+[[rules]]
+kind = 'string'
+start = '`'
+end = '`'
+
+[[rules]]
+kind = 'boolean'
+pattern = '(?i)\b(?:true|false)\b'
+
+[[rules]]
+kind = 'reference'
+pattern = '\$[1-9]\d*|(?:^|[^:])(:[A-Za-z_]\w*)'
+
+[[rules]]
+kind = 'operator'
+pattern = '->>?|#>>?|::|<=|>=|<>|!=|\|\|?|\^'
+
+[[rules]]
+kind = 'function'
+pattern = '(?i)\b(count|sum|avg|min|max|coalesce|nullif|row_number|rank|dense_rank|lag|lead|cast|substring|concat)\s*\('
+
+[[rules]]
+kind = 'keyword'
+pattern = '(?i)\b(?:with|recursive|returning|over|partition|window|offset|fetch|rows|range|filter|having|merge|using|conflict|materialized|lateral|intersect|except|cross|begin|commit|rollback|transaction|explain|integer|bigint|numeric|text|boolean|timestamp|jsonb)\b'
+
+[[rules]]
+kind = 'comment'
+pattern = '(--.*)$'
+
+[[rules]]
+kind = 'string'
+start = '"'
+end = '"'
+escapable = true
+
+[[rules]]
+kind = 'string'
+start = "'"
+end = "'"
+escapable = true
+
+[[rules]]
+kind = 'digit'
+pattern = '\b(\d+\.\d+|\d+)'
+
+[[rules]]
+kind = 'operator'
+pattern = '(?:\+|-|\*|/|%|=|<>|!=|<|>|&)'
+
+[[rules]]
+kind = 'keyword'
+pattern = '(?i)\b(?:ADD|ALL|ALTER|AND|AS|ASC|BETWEEN|BY|CASE|CHECK|COLUMN|CONSTRAINT|CREATE|DATABASE|DEFAULT|DELETE|DESC|DISTINCT|DROP|ELSE|END|EXISTS|FOREIGN|FROM|FULL|GROUP|HAVING|IN|INDEX|INNER|INSERT|INTO|IS|JOIN|LEFT|LIKE|LIMIT|NOT|NULL|ON|OR|ORDER|OUTER|PRIMARY|REFERENCES|RIGHT|SELECT|SET|TABLE|TOP|TRUNCATE|UNION|UNIQUE|UPDATE|VALUES|VIEW|WHERE|SHOW|USE|VARCHAR)\b'

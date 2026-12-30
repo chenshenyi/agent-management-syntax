@@ -1,9 +1,9 @@
 {
-  "protocol": 2,
+  "protocol": 4,
   "name": "lang-solidity",
   "title": "Solidity",
   "description": "Syntax highlighting for Solidity",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tags": [
     "Syntax highlighting"
   ],

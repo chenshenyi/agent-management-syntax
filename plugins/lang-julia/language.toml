@@ -1,2 +1,89 @@
+# 規則匯出自 synoptic 3.0.2 的內建語言定義。授權：
+#
+# MIT License
+#
+# Copyright (c) 2024 curlpipe
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
 names = ["julia"]
 extensions = ["jl"]
+
+[[rules]]
+kind = 'comment'
+start = '#='
+end = '=#'
+
+[[rules]]
+kind = 'comment'
+pattern = '#.*$'
+
+[[rules]]
+kind = 'string'
+start = '"""'
+end = '"""'
+escapable = true
+interp_start = '\$\('
+interp_end = '\)'
+
+[[rules]]
+kind = 'string'
+start = '"'
+end = '"'
+escapable = true
+interp_start = '\$\('
+interp_end = '\)'
+
+[[rules]]
+kind = 'string'
+start = '`'
+end = '`'
+escapable = true
+
+[[rules]]
+kind = 'character'
+pattern = "'(?:[^'\\\\]|\\\\.)'"
+
+[[rules]]
+kind = 'macro'
+pattern = '@[A-Za-z_]\w*'
+
+[[rules]]
+kind = 'boolean'
+pattern = '\b(?:true|false)\b'
+
+[[rules]]
+kind = 'digit'
+pattern = '(?i)\b(?:0x[\da-f_]+(?:\.[\da-f_]+)?(?:p[+-]?[\d_]+)?|0o[0-7_]+|0b[01_]+|\d[\d_]*(?:\.[\d_]+)?(?:[ef][+-]?[\d_]+)?)\b'
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:abstract|baremodule|begin|break|catch|const|continue|do|else|elseif|end|export|finally|for|function|global|if|import|in|let|local|macro|module|mutable|primitive|public|quote|return|struct|try|type|using|where|while|nothing|missing)\b'
+
+[[rules]]
+kind = 'operator'
+pattern = '\.\.\.|::|<:|>:|=>|->|[=!<>]=|&&|\|\||\.?[=+*/^%<>-]|[∈∉≤≥≠÷]'
+
+[[rules]]
+kind = 'struct'
+pattern = '\b(?:struct|type)\s+(\p{L}\w*)'
+
+[[rules]]
+kind = 'function'
+pattern = '\b(\p{L}\w*!?)\s*\('

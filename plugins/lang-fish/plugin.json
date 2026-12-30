@@ -1,9 +1,9 @@
 {
-  "protocol": 2,
+  "protocol": 4,
   "name": "lang-fish",
   "title": "Fish",
   "description": "Syntax highlighting for Fish",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "tags": [
     "Syntax highlighting"
   ],

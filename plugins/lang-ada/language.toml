@@ -1,2 +1,71 @@
+# 規則匯出自 synoptic 3.0.2 的內建語言定義。授權：
+#
+# MIT License
+#
+# Copyright (c) 2024 curlpipe
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
 names = ["ada"]
 extensions = ["adb", "ads", "ada"]
+
+[[rules]]
+kind = 'comment'
+pattern = '--.*$'
+
+[[rules]]
+kind = 'string'
+start = '"'
+end = '"'
+
+[[rules]]
+kind = 'character'
+pattern = "'[^']'"
+
+[[rules]]
+kind = 'attribute'
+pattern = "'[A-Za-z]\\w*"
+
+[[rules]]
+kind = 'boolean'
+pattern = '(?i)\b(?:true|false)\b'
+
+[[rules]]
+kind = 'digit'
+pattern = '(?i)\b(?:\d[\d_]*#[\da-f_]+(?:\.[\da-f_]+)?#|\d[\d_]*(?:\.[\d_]+)?)(?:e[+-]?[\d_]+)?'
+
+[[rules]]
+kind = 'keyword'
+pattern = '(?i)\b(?:abort|abs|abstract|accept|access|aliased|all|and|array|at|begin|body|case|constant|declare|delay|delta|digits|do|else|elsif|end|entry|exception|exit|for|function|generic|goto|if|in|interface|is|limited|loop|mod|new|not|null|of|or|others|out|overriding|package|parallel|pragma|private|procedure|protected|raise|range|record|rem|renames|requeue|return|reverse|select|separate|some|subtype|synchronized|tagged|task|terminate|then|type|until|use|when|while|with|xor)\b'
+
+[[rules]]
+kind = 'operator'
+pattern = ':=|=>|\*\*|\.\.|/=|[<>]=|<<|>>|[&=+*/<>-]'
+
+[[rules]]
+kind = 'struct'
+pattern = '(?i)\b(?:type|subtype)\s+([a-z]\w*)'
+
+[[rules]]
+kind = 'function'
+pattern = '(?i)\b(?:function|procedure)\s+([a-z]\w*)'
+
+[[rules]]
+kind = 'function'
+pattern = '\b([A-Za-z_]\w*)\s*\('

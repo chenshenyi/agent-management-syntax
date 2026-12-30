@@ -1,7 +1,87 @@
+# 規則匯出自 synoptic 3.0.2 的內建語言定義。授權：
+#
+# MIT License
+#
+# Copyright (c) 2024 curlpipe
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
 names = ["matlab"]
-# .m 歸 Objective-C；這裡只認 markdown 標的 matlab
 extensions = ["matlab"]
 
-# 沒有自己規則的副檔名借用引擎內建的哪一種
-[like]
-matlab = "m"
+[[rules]]
+kind = 'comment'
+pattern = '^\s*(%%.*)$'
+
+[[rules]]
+kind = 'string'
+start = '"'
+end = '"'
+
+[[rules]]
+kind = 'operator'
+pattern = "\\.[*/\\\\^']|[~]=|\\\\|:"
+
+[[rules]]
+kind = 'reference'
+pattern = '@[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*'
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:arguments|enumeration|events|methods)\b'
+
+[[rules]]
+kind = 'comment'
+start = '%\{'
+end = '%\}'
+escapable = true
+
+[[rules]]
+kind = 'comment'
+pattern = '(%.*)$'
+
+[[rules]]
+kind = 'string'
+start = "'"
+end = "'"
+escapable = true
+
+[[rules]]
+kind = 'boolean'
+pattern = '\b(true|false)\b'
+
+[[rules]]
+kind = 'digit'
+pattern = '\b(\d+\.\d+|\d+)'
+
+[[rules]]
+kind = 'struct'
+pattern = '\b([A-Z][A-Za-z0-9_]*)\b'
+
+[[rules]]
+kind = 'operator'
+pattern = '(?:(=)|(\+)|(\-)|(\*)|(\s/\s)|\s(//)\s|(%)|(\+=)|(\-=)|(\*=)|(\\=)|(==)|(!=)|(>=)|(<=)|(<)|(>)|(<<)|(>>)|(\&\&)|(\|\|)|(!)\S)'
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:break|case|catch|classdef|continue|else|elseif|end|for|function|global|if|otherwise|parfor|persistent|return|spmd|switch|try|while|inf|nan|int8|int16|int32|int64|uint8|uint16|uint32|uint64|single|double|char|string|cell|struct|table|datetime|properties|NaN|max|min|length|sort|sum|prod|mode|median|mean|std|pi|randi|randn|rand|clf|shg|close|path|addpath|rmpath|cd|grid|on|axis|square|equal|off|hold|help|doc|lookfor|profile|viewer|clc|diary|ctrl-c|who|whos|clear|load|format|short|long|bank)\b'
+
+[[rules]]
+kind = 'function'
+pattern = '(?:\.([a-z_][A-Za-z0-9_\?!]*)\s*|\b([a-z_][A-Za-z0-9_\?!]*)\s*\()'

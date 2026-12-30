@@ -1,5 +1,66 @@
+# 規則匯出自 synoptic 3.0.2 的內建語言定義。授權：
+#
+# MIT License
+#
+# Copyright (c) 2024 curlpipe
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
 extensions = ["xml", "svg"]
 
-# 沒有自己規則的副檔名借用引擎內建的哪一種
-[like]
-svg = "xml"
+[[rules]]
+kind = 'comment'
+start = '<!--'
+end = '-->'
+
+[[rules]]
+kind = 'string'
+start = '<!\[CDATA\['
+end = '\]\]>'
+
+[[rules]]
+kind = 'attribute'
+start = '<\?'
+end = '\?>'
+
+[[rules]]
+kind = 'tag'
+pattern = '</?[A-Za-z_][\w:.-]*|<![A-Z]+|/>|[<>]'
+
+[[rules]]
+kind = 'attribute'
+pattern = '([A-Za-z_:][\w:.-]*)\s*='
+
+[[rules]]
+kind = 'string'
+start = '=\s*(")'
+end = '"'
+
+[[rules]]
+kind = 'string'
+start = "=\\s*(')"
+end = "'"
+
+[[rules]]
+kind = 'reference'
+pattern = '&(?:#[0-9]+|#x[\da-fA-F]+|[A-Za-z_:][\w:.-]*);'
+
+[[rules]]
+kind = 'operator'
+pattern = '='

@@ -1,9 +1,9 @@
 {
-  "protocol": 2,
+  "protocol": 4,
   "name": "lang-go",
   "title": "Go",
   "description": "Syntax highlighting for Go",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "tags": [
     "Syntax highlighting"
   ],

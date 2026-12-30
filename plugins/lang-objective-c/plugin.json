@@ -1,9 +1,9 @@
 {
-  "protocol": 2,
+  "protocol": 4,
   "name": "lang-objective-c",
   "title": "Objective-C",
   "description": "Syntax highlighting for Objective-C",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "tags": [
     "Syntax highlighting"
   ],

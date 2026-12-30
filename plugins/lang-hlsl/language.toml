@@ -1,1 +1,76 @@
+# 規則匯出自 synoptic 3.0.2 的內建語言定義。授權：
+#
+# MIT License
+#
+# Copyright (c) 2024 curlpipe
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
 extensions = ["hlsl", "hlsli", "fx", "fxh"]
+
+[[rules]]
+kind = 'attribute'
+pattern = '^\s*(#\s*[A-Za-z_]\w*)|\[(?:branch|flatten|loop|unroll|numthreads(?:\([^)]*\))?)\]'
+
+[[rules]]
+kind = 'comment'
+start = '/\*'
+end = '\*/'
+
+[[rules]]
+kind = 'comment'
+pattern = '//.*$'
+
+[[rules]]
+kind = 'boolean'
+pattern = '\b(?:true|false)\b'
+
+[[rules]]
+kind = 'digit'
+pattern = '(?i)\b(?:0x[\da-f]+(?:\.[\da-f]+)?(?:p[+-]?\d+)?|\d+(?:\.\d*)?(?:e[+-]?\d+)?)(?:[uifh]|lf)?\b'
+
+[[rules]]
+kind = 'operator'
+pattern = '->|::|<<=?|>>=?|\+\+|--|[=!<>]=|&&|\|\||[+*/%&|^=!<>~-]'
+
+[[rules]]
+kind = 'string'
+start = '"'
+end = '"'
+escapable = true
+
+[[rules]]
+kind = 'attribute'
+pattern = '(?i):\s*((?:sv_[a-z]\w*|position\d*|texcoord\d*|color\d*|normal\d*))\b'
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:bool|double|float|half|int|uint|min16float|min16int)(?:[1-4](?:x[1-4])?)?\b'
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:break|case|cbuffer|centroid|const|continue|default|discard|do|else|for|groupshared|if|in|inline|inout|matrix|namespace|nointerpolation|out|packoffset|precise|register|return|row_major|column_major|SamplerState|SamplerComparisonState|static|struct|switch|tbuffer|Texture\w*|RWTexture\w*|StructuredBuffer|RWStructuredBuffer|uniform|vector|void|while)\b'
+
+[[rules]]
+kind = 'struct'
+pattern = '\b(?:struct|cbuffer|tbuffer)\s+([A-Za-z_]\w*)'
+
+[[rules]]
+kind = 'function'
+pattern = '\b([A-Za-z_]\w*)\s*\('

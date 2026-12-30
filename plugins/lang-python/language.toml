@@ -1,2 +1,150 @@
+# 規則匯出自 synoptic 3.0.2 的內建語言定義。授權：
+#
+# MIT License
+#
+# Copyright (c) 2024 curlpipe
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
 names = ["python"]
 extensions = ["py", "pyw", "pyi"]
+
+[[rules]]
+kind = 'digit'
+pattern = '(?i)\b(?:0x(?:_?[\da-f])+|0b(?:_?[01])+|0o(?:_?[0-7])+|\d(?:_?\d)*(?:\.(?:\d(?:_?\d)*)?)?(?:e[+-]?\d(?:_?\d)*)?j?)\b'
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:async|await|nonlocal|bytes|float|complex|frozenset)\b'
+
+[[rules]]
+kind = 'operator'
+pattern = ':=|\*\*=?|//=|->|<<=?|>>=?|@=|//'
+
+[[rules]]
+kind = 'comment'
+pattern = '(#.*)$'
+
+[[rules]]
+kind = 'string'
+start = '(?i)\b(?:fr?|rf)"""'
+end = '"""'
+escapable = true
+interp_start = '\{'
+interp_end = '\}'
+
+[[rules]]
+kind = 'string'
+start = '(?i)\b(?:br?|rb|r|u)"""'
+end = '"""'
+escapable = true
+
+[[rules]]
+kind = 'string'
+start = '"""'
+end = '"""'
+escapable = true
+
+[[rules]]
+kind = 'string'
+start = "(?i)\\b(?:fr?|rf)'''"
+end = "'''"
+escapable = true
+interp_start = '\{'
+interp_end = '\}'
+
+[[rules]]
+kind = 'string'
+start = "(?i)\\b(?:br?|rb|r|u)'''"
+end = "'''"
+escapable = true
+
+[[rules]]
+kind = 'string'
+start = "'''"
+end = "'''"
+escapable = true
+
+[[rules]]
+kind = 'string'
+start = '(?i)\b(?:fr?|rf)"'
+end = '"'
+escapable = true
+interp_start = '\{'
+interp_end = '\}'
+
+[[rules]]
+kind = 'string'
+start = '(?i)\b(?:br?|rb|r|u)"'
+end = '"'
+escapable = true
+
+[[rules]]
+kind = 'string'
+start = '"'
+end = '"'
+escapable = true
+
+[[rules]]
+kind = 'string'
+start = "(?i)\\b(?:fr?|rf)'"
+end = "'"
+escapable = true
+interp_start = '\{'
+interp_end = '\}'
+
+[[rules]]
+kind = 'string'
+start = "(?i)\\b(?:br?|rb|r|u)'"
+end = "'"
+escapable = true
+
+[[rules]]
+kind = 'string'
+start = "'"
+end = "'"
+escapable = true
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:and|as|assert|break|class|continue|def|del|elif|else|except|exec|finally|for|from|global|if|import|in|is|lambda|not|or|pass|print|raise|return|try|while|with|yield|str|bool|int|tuple|list|dict|tuple|len|None|input|type|set|range|enumerate|open|iter|min|max|dir|self|isinstance|help|next|super|match|case)\b'
+
+[[rules]]
+kind = 'attribute'
+pattern = '^\s*(@[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)'
+
+[[rules]]
+kind = 'digit'
+pattern = '\b(\d+\.\d+|\d+)'
+
+[[rules]]
+kind = 'struct'
+pattern = 'class\s+([A-Za-z0-9_]+)'
+
+[[rules]]
+kind = 'operator'
+pattern = '(?:(=)|(\+)|(\-)|(\*)|(\s/\s)|(\s//\s)|(%)|(\+=)|(\-=)|(\*=)|(\\=)|(==)|(!=)|(>=)|(<=)|(<)|(>))'
+
+[[rules]]
+kind = 'boolean'
+pattern = '(?:\b(True)\b|\b(False)\b)'
+
+[[rules]]
+kind = 'function'
+pattern = '(?:def\s+([a-z_][A-Za-z0-9_]*)|\.([a-z_][A-Za-z0-9_\?!]*)\s*|\b([a-z_][A-Za-z0-9_\?!]*)\s*\()'

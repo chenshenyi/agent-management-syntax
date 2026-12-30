@@ -1,9 +1,9 @@
 {
-  "protocol": 2,
+  "protocol": 4,
   "name": "lang-glsl",
   "title": "GLSL",
   "description": "Syntax highlighting for GLSL",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tags": [
     "Syntax highlighting"
   ],

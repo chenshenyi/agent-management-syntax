@@ -1,2 +1,97 @@
+# 規則匯出自 synoptic 3.0.2 的內建語言定義。授權：
+#
+# MIT License
+#
+# Copyright (c) 2024 curlpipe
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
 names = ["swift"]
 extensions = ["swift"]
+
+[[rules]]
+kind = 'digit'
+pattern = '(?i)\b(?:0x[\da-f_]+(?:\.[\da-f_]+)?(?:p[+-]?[\d_]+)?|0b[01_]+|0o[0-7_]+|\d[\d_]*(?:\.[\d_]+)?(?:e[+-]?[\d_]+)?)\b'
+
+[[rules]]
+kind = 'attribute'
+pattern = '[@#][A-Za-z_]\w*'
+
+[[rules]]
+kind = 'operator'
+pattern = '\.\.\.|\.\.<|\?\?|===|!==|&&|\|\||->'
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:actor|async|await|throws|rethrows|nonisolated|isolated|some|any|borrowing|consuming|package)\b'
+
+[[rules]]
+kind = 'comment'
+start = '/\*'
+end = '\*/'
+
+[[rules]]
+kind = 'comment'
+pattern = '(//.*)$'
+
+[[rules]]
+kind = 'string'
+start = '#"'
+end = '"#'
+escapable = true
+interp_start = '\\#?\('
+interp_end = '\)'
+
+[[rules]]
+kind = 'string'
+start = '"""'
+end = '"""'
+escapable = true
+
+[[rules]]
+kind = 'string'
+start = '"'
+end = '"'
+escapable = true
+interp_start = '\\\('
+interp_end = '\)'
+
+[[rules]]
+kind = 'struct'
+pattern = '\b([A-Z][A-Za-z0-9_]*)\b'
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:associatedtype|class|deinit|enum|extension|fileprivate|func|import|init|inout|internal|let|open|operator|private|protocol|public|static|struct|subscript|typealias|var|break|case|continue|default|defer|do|else|fallthrough|for|guard|if|in|repeat|return|switch|where|while|as|catch|throw|try|Any|false|is|nil|super|self|Self|true|associativity|convenience|dynamic|didSet|final|get|infix|indirect|lazy|left|mutating|none|nonmutating|optional|override|postfix|precedence|prefix|Protocol|required|right|set|Type|unowned|weak|willSet|Int|String|Double|Optional|endif)\b'
+
+[[rules]]
+kind = 'operator'
+pattern = '(?:=|\+|\-|\*|[^/](/)[^/]|\+=|\-=|\*=|\\=|==|!=|\?|>=|<=|<|>|!)'
+
+[[rules]]
+kind = 'digit'
+pattern = '(?:\b(\d+\.\d+|\d+)|\b(\d+\.\d+(?:f32|f64)))'
+
+[[rules]]
+kind = 'boolean'
+pattern = '(?:\b(true)\b|\b(false)\b)'
+
+[[rules]]
+kind = 'function'
+pattern = '(?:func\s+([a-z_][A-Za-z0-9_]*)\s*(?:\(|<)|\.([a-z_][A-Za-z0-9_]*)\s*\(|([a-z_][A-Za-z0-9_]*)\s*\()'

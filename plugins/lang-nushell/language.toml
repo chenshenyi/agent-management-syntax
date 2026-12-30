@@ -1,2 +1,82 @@
+# 規則匯出自 synoptic 3.0.2 的內建語言定義。授權：
+#
+# MIT License
+#
+# Copyright (c) 2024 curlpipe
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
 names = ["nushell"]
 extensions = ["nu"]
+
+[[rules]]
+kind = 'string'
+start = '\$"'
+end = '"'
+escapable = true
+interp_start = '\('
+interp_end = '\)'
+
+[[rules]]
+kind = 'reference'
+pattern = '\$[A-Za-z_]\w*(?:\.[\w-]+)*'
+
+[[rules]]
+kind = 'boolean'
+pattern = '\b(?:true|false)\b'
+
+[[rules]]
+kind = 'digit'
+pattern = '\b\d+(?:\.\d+)?(?:ns|us|ms|sec|min|hr|day|wk|[kKmMgGtT]i?[bB]|[bB])\b'
+
+[[rules]]
+kind = 'operator'
+pattern = '\.\.<|\.\.=|=~|!~|\+\+|\*\*'
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:const|module|extern|hide|overlay|match|loop|while|break|continue|return|export-env|let-env|nothing)\b'
+
+[[rules]]
+kind = 'string'
+start = '"'
+end = '"'
+escapable = true
+
+[[rules]]
+kind = 'string'
+start = "'"
+end = "'"
+escapable = true
+
+[[rules]]
+kind = 'comment'
+pattern = '(#.*)$'
+
+[[rules]]
+kind = 'digit'
+pattern = '\b(\d+\.\d+|\d+)'
+
+[[rules]]
+kind = 'operator'
+pattern = '(?:(=)|(\+)|(\-)|(\*)|(\s/\s)|\s(//)\s|(%)|(\+=)|(\-=)|(\*=)|(\\=)|(\{)|(\})|(==)|(!=)|(>=)|(<=)|(<)|(>)|(\$)|(\.\.)|(<<)|(>>)|(\&\&)|(\|\|)|(!)\S|(\.)|(&)|(\|))'
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:alias|append|build-string|cd|config|cp|debug|def|do|each|echo|else|empty?|enter|every|exit|export|filter|first|flatten|for|format|from|get|group-by|help|history|if|insert|keep|last|let|ls|math|merge|metadata|move|mut|open|parse|pivot|plugin|post|pre|prune|reduce|reject|rename|rm|save|select|skip|sort-by|source|split|str|table|to|touch|uniq|update|url|use|where|with-env|drop|complete|load-env|exec|mkdir|du|glob|mktemp|mv|ps|run-external|start|sys|uname|watch|which|nu-check|nu-highlight|print|decode|char|encode|detect|url|dexit|shells|random|gstat|ansi|input|keybindings|kill|sleep|term|ulimit|whoami|is-terminal|clear|path|http|query|port|tutor|math|polars|hash|cal|generate|seq|columns|collect|compact|flatten|group|headers|transpose|enumerate|catch|try|find|upsert|string|pattern|fill)\b'

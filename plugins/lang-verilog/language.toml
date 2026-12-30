@@ -1,2 +1,69 @@
+# 規則匯出自 synoptic 3.0.2 的內建語言定義。授權：
+#
+# MIT License
+#
+# Copyright (c) 2024 curlpipe
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
 names = ["verilog", "systemverilog"]
 extensions = ["v", "vh", "sv", "svh"]
+
+[[rules]]
+kind = 'comment'
+start = '/\*'
+end = '\*/'
+
+[[rules]]
+kind = 'comment'
+pattern = '//.*$'
+
+[[rules]]
+kind = 'string'
+start = '"'
+end = '"'
+escapable = true
+
+[[rules]]
+kind = 'macro'
+pattern = '\x60[A-Za-z_]\w*'
+
+[[rules]]
+kind = 'function'
+pattern = '\$[A-Za-z_]\w*'
+
+[[rules]]
+kind = 'digit'
+pattern = "(?i)\\b\\d[\\d_]*\\s*'s?[bodh][\\da-fxz?_]+|'(?:s?[bodh][\\da-fxz?_]+|[01xz])|\\b\\d[\\d_]*(?:\\.[\\d_]+)?(?:e[+-]?[\\d_]+)?(?:fs|ps|ns|us|ms|s)?\\b"
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:always|always_comb|always_ff|always_latch|assign|automatic|begin|bit|case|casex|casez|class|clocking|const|default|disable|else|end|endcase|endclass|endfunction|endgenerate|endinterface|endmodule|endpackage|endtask|enum|event|for|foreach|forever|fork|function|generate|genvar|if|initial|inout|input|int|interface|join|localparam|logic|module|negedge|output|package|parameter|posedge|property|reg|repeat|return|signed|struct|task|time|typedef|union|unsigned|wait|while|wire)\b'
+
+[[rules]]
+kind = 'operator'
+pattern = '\|[-=]>|<<<|>>>|<<|>>|===|!==|[=!<>]=|&&|\|\||\+\+|--|::|[=+*/%<>~&|^!#@-]'
+
+[[rules]]
+kind = 'struct'
+pattern = '\b(?:module|interface|package|class)\s+([A-Za-z_]\w*)'
+
+[[rules]]
+kind = 'function'
+pattern = '\b([A-Za-z_]\w*)\s*\('

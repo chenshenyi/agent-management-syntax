@@ -1,12 +1,107 @@
+# 規則匯出自 synoptic 3.0.2 的內建語言定義。授權：
+#
+# MIT License
+#
+# Copyright (c) 2024 curlpipe
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
 names = ["shell", "console", "bash"]
 extensions = ["sh", "bash", "zsh", "pre-commit", "pre-push", "post-commit", "post-merge", "post-checkout", "commit-msg", "prepare-commit-msg", "bashrc", "bash_profile", "zshrc", "zshenv", "zprofile", "zlogin", "zlogout"]
 
-# git hook 沒有副檔名
-[like]
-pre-commit = "sh"
-pre-push = "sh"
-post-commit = "sh"
-post-merge = "sh"
-post-checkout = "sh"
-commit-msg = "sh"
-prepare-commit-msg = "sh"
+[[rules]]
+kind = 'string'
+start = "(<<-?\\s*(?:EOF|\"EOF\"|'EOF'))\\s*$"
+end = '^\t*EOF$'
+
+[[rules]]
+kind = 'string'
+start = "(<<-?\\s*(?:EOT|\"EOT\"|'EOT'))\\s*$"
+end = '^\t*EOT$'
+
+[[rules]]
+kind = 'string'
+start = "(<<-?\\s*(?:END|\"END\"|'END'))\\s*$"
+end = '^\t*END$'
+
+[[rules]]
+kind = 'reference'
+pattern = '\$(?:\{[^{}]+\}|[A-Za-z_]\w*|[0-9@*#?$!_-])'
+
+[[rules]]
+kind = 'operator'
+pattern = '<<<|<<-?|\|&|&>>?|;;|;&|;;&|\[\[|\]\]|\|'
+
+[[rules]]
+kind = 'attribute'
+pattern = '(?:^|\s)(--[A-Za-z][\w-]*|-[A-Za-z]+)\b'
+
+[[rules]]
+kind = 'string'
+start = '`'
+end = '`'
+escapable = true
+
+[[rules]]
+kind = 'string'
+start = '"'
+end = '"'
+escapable = true
+interp_start = '\$\('
+interp_end = '\)'
+
+[[rules]]
+kind = 'string'
+start = "'"
+end = "'"
+escapable = true
+
+[[rules]]
+kind = 'comment'
+pattern = '(#.*)$'
+
+[[rules]]
+kind = 'boolean'
+pattern = '\b(true|false)\b'
+
+[[rules]]
+kind = 'digit'
+pattern = '\b(\d+\.\d+|\d+)'
+
+[[rules]]
+kind = 'operator'
+pattern = '(?:(=)|(\+)|(\-)|(\*)|(\s/\s)|\s(//)\s|(%)|(\+=)|(\-=)|(\*=)|(\\=)|(\{)|(\})|(==)|(!=)|(>=)|(<=)|(<)|(>)|(\$)|(\.\.)|(<<)|(>>)|(\&\&)|(\|\|)|(!)\S|(\.)|(&))'
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:if|then|else|elif|fi|case|esac|for|while|until|do|done|in|function|select|continue|break|return|exit|source|declare|readonly|local|export|ls|cd|pwd|cp|mv|rm|mkdir|rmdir|touch|chmod|chown|grep|awk|sed|cat|head|tail|sort|uniq|wc|cut|paste|find|tar|gzip|gunzip|zip|unzip|ssh|scp|rsync|curl|wget|ping|traceroute|netstat|ps|kill|top|df|du|date|cal|history|alias|source|source|exec|exit|help|man|info|echo|fgrep|apropos|whoami|python|bg|fg|sleep|jobs|read|trap|clear|sh|bash)\b'
+
+[[rules]]
+kind = 'function'
+pattern = '(?:\b([a-z_][A-Za-z0-9_\?!]*)\s*\()'
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:alias|autoload|bindkey|compadd|compdef|emulate|noglob|setopt|typeset|unfunction|unsetopt|vared|zcompile|zle|zmodload|zparseopts)\b'
+extensions = ["zsh", "zshrc", "zshenv", "zprofile", "zlogin", "zlogout"]
+
+[[rules]]
+kind = 'attribute'
+pattern = '\(#[a-z]+\d*\)'
+extensions = ["zsh", "zshrc", "zshenv", "zprofile", "zlogin", "zlogout"]

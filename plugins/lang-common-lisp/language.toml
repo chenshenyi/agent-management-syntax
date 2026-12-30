@@ -1,2 +1,81 @@
+# 規則匯出自 synoptic 3.0.2 的內建語言定義。授權：
+#
+# MIT License
+#
+# Copyright (c) 2024 curlpipe
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
 names = ["lisp", "common-lisp"]
 extensions = ["lisp", "lsp", "asd"]
+
+[[rules]]
+kind = 'comment'
+start = '#\|'
+end = '\|#'
+
+[[rules]]
+kind = 'comment'
+pattern = ';.*$'
+
+[[rules]]
+kind = 'string'
+start = '"'
+end = '"'
+escapable = true
+
+[[rules]]
+kind = 'character'
+pattern = '#\\(?:[A-Za-z][\w-]*|.)'
+
+[[rules]]
+kind = 'attribute'
+pattern = ':[A-Za-z*+!_][\w*+!?/-]*'
+
+[[rules]]
+kind = 'digit'
+pattern = '(?i)#(?:b[+-]?[01]+|o[+-]?[0-7]+|x[+-]?[\da-f]+)\b'
+
+[[rules]]
+kind = 'digit'
+pattern = '(?:^|[\s(])([+-]?\d+(?:/\d+|\.\d*)?(?:[eEdDfFlLsS][+-]?\d+)?)\b'
+
+[[rules]]
+kind = 'operator'
+pattern = "#'|,@|['\\x60,]"
+
+[[rules]]
+kind = 'boolean'
+pattern = '(?i)(?:^|[\s(])(t|nil)\b'
+
+[[rules]]
+kind = 'keyword'
+pattern = '(?i)\(\s*(let\*)(?:\s|\()'
+
+[[rules]]
+kind = 'keyword'
+pattern = '(?i)\b(?:and|block|case|catch|cond|declare|defclass|defconstant|defgeneric|defmacro|defmethod|defpackage|defparameter|defstruct|defun|defvar|do|dolist|dotimes|eval-when|flet|function|go|handler-case|if|in-package|labels|lambda|let|loop|macrolet|multiple-value-bind|or|progn|quote|return-from|setq|symbol-macrolet|tagbody|throw|unless|unwind-protect|when|with-open-file)\b'
+
+[[rules]]
+kind = 'function'
+pattern = '(?i)\(\s*def(?:un|macro|generic|method)\s+([^\s()]+)'
+
+[[rules]]
+kind = 'function'
+pattern = '\(\s*([A-Za-z_+*/<>=!?-][\w+*/<>=!?-]*)'

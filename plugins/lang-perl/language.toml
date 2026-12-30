@@ -1,6 +1,95 @@
+# 規則匯出自 synoptic 3.0.2 的內建語言定義。授權：
+#
+# MIT License
+#
+# Copyright (c) 2024 curlpipe
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
 names = ["perl"]
 extensions = ["pl", "pm", "pod", "perl"]
 
-# 沒有自己規則的副檔名借用引擎內建的哪一種
-[like]
-pl = "perl"
+[[rules]]
+kind = 'reference'
+pattern = '(?:[$@%][A-Za-z_]\w*(?:::\w+)*|\$[0-9]+)'
+
+[[rules]]
+kind = 'operator'
+pattern = '->|=>|=~|!~|<=>|\.\.=|\.{2,3}|\*\*|//='
+
+[[rules]]
+kind = 'comment'
+start = '^=(?:pod|head[1-6]|over|item|begin|for|encoding)\b'
+end = '^=cut\b'
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:state|given|when|default|say|unless)\b'
+
+[[rules]]
+kind = 'comment'
+pattern = '(#.*)$'
+
+[[rules]]
+kind = 'string'
+start = '"'
+end = '"'
+escapable = true
+interp_start = '\$\{'
+interp_end = '\}'
+
+[[rules]]
+kind = 'string'
+start = '(?:m|s)/'
+end = '/'
+escapable = true
+
+[[rules]]
+kind = 'string'
+start = "'"
+end = "'"
+escapable = true
+
+[[rules]]
+kind = 'string'
+pattern = '(\:[a-zA-Z_]+)'
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:if|else|elsif|unless|while|for|foreach|until|do|next|last|goto|return|sub|my|local|our|package|use|require|import|undef|and|or|not|eq|ne|lt|le|gt|ge|cmp|qw|scalar|array|hash|undef|undef|ref|bless|glob|filehandle|code|regexp|integer|float|string|boolean|reference|die)\b'
+
+[[rules]]
+kind = 'digit'
+pattern = '\b(\d+\.\d+|\d+)'
+
+[[rules]]
+kind = 'struct'
+pattern = '\b([A-Z][A-Za-z0-9_]*)'
+
+[[rules]]
+kind = 'operator'
+pattern = '(?:!!|=|\+|\-|\*|[^/](/)[^/]|\+=|\-=|\*=|\\=|==|!=|\?|>=|<=|<|>|\$|&&|\|\||!|&|\||\^|(?:\\)?%|\\@)'
+
+[[rules]]
+kind = 'boolean'
+pattern = '(?:\b(true)\b|\b(false)\b)'
+
+[[rules]]
+kind = 'function'
+pattern = '(?:sub\s+([a-z_][A-Za-z0-9_]*)|^\s*([a-z_][A-Za-z0-9_]*)\s+[^=]|\.([a-z_][A-Za-z0-9_\?!]*)\s*|\b([a-z_][A-Za-z0-9_\?!]*)\s*\()'

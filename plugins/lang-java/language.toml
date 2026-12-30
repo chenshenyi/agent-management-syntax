@@ -1,1 +1,86 @@
+# 規則匯出自 synoptic 3.0.2 的內建語言定義。授權：
+#
+# MIT License
+#
+# Copyright (c) 2024 curlpipe
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
 extensions = ["java"]
+
+[[rules]]
+kind = 'string'
+start = '"""'
+end = '"""'
+escapable = true
+
+[[rules]]
+kind = 'character'
+pattern = "'(?:[^'\\\\]|\\\\(?:u[\\da-fA-F]{4}|[0-7]{1,3}|.))'"
+
+[[rules]]
+kind = 'operator'
+pattern = '->|::|\+\+|--|>>>=?|&=|\|=|\^='
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:record|sealed|non-sealed|permits|yield|when|module|exports|opens|requires|transitive|provides|uses|to|with)\b'
+
+[[rules]]
+kind = 'comment'
+start = '/\*'
+end = '\*/'
+
+[[rules]]
+kind = 'comment'
+pattern = '(//.*)$'
+
+[[rules]]
+kind = 'string'
+start = '"'
+end = '"'
+escapable = true
+
+[[rules]]
+kind = 'attribute'
+pattern = '@\w+'
+
+[[rules]]
+kind = 'struct'
+pattern = '\b([A-Z][A-Za-z0-9_]*)\b'
+
+[[rules]]
+kind = 'boolean'
+pattern = '\b(true|false)\b'
+
+[[rules]]
+kind = 'digit'
+pattern = '\b(\d+\.\d+|\d+)'
+
+[[rules]]
+kind = 'operator'
+pattern = '(?:(=)|(\+)|(\-)|(\*)|(\s/\s)|\s(//)\s|(%)|(\+=)|(\-=)|(\*=)|(\\=)|(==)|(!=)|(>=)|(<=)|(<)|(>)|(<<)|(>>)|(\&\&)|(\|\|)|(!)\S)'
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:abstract|assert|boolean|break|byte|case|catch|char|class|const|continue|default|do|double|else|enum|extends|final|finally|float|for|if|goto|implements|import|instanceof|int|interface|long|native|new|package|private|protected|public|return|short|static|strictfp|super|switch|synchronized|this|throw|throws|transient|try|var|void|volatile|while|null)\b'
+
+[[rules]]
+kind = 'function'
+pattern = '(?:\.([a-z_][A-Za-z0-9_\?!]*)\s*|\b([a-z_][A-Za-z0-9_\?!]*)\s*\()'

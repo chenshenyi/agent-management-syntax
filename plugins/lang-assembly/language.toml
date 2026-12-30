@@ -1,2 +1,68 @@
+# 規則匯出自 synoptic 3.0.2 的內建語言定義。授權：
+#
+# MIT License
+#
+# Copyright (c) 2024 curlpipe
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
 names = ["assembly", "asm"]
 extensions = ["asm", "s"]
+
+[[rules]]
+kind = 'digit'
+pattern = '(?i)\b(?:0x[0-9a-f]+|0b[01]+|[0-9][0-9a-f]*h)\b'
+
+[[rules]]
+kind = 'keyword'
+pattern = '(?i)\b(?:r(?:1[0-5]|[8-9])[bwd]?|[er](?:ax|bx|cx|dx|si|di|bp|sp)|[xyz]mm\d+|[wx](?:[12]?\d|30)|sp|lr|rip)\b'
+
+[[rules]]
+kind = 'attribute'
+pattern = '^\s*([.%][A-Za-z_]\w*)'
+
+[[rules]]
+kind = 'operator'
+pattern = '[,+*\[\]-]'
+
+[[rules]]
+kind = 'keyword'
+pattern = '(?i)\b(?:lea|push|pop|test|je|jne|jz|jnz|nop|syscall|movq|movzx|shr|shl|ldr|str|adrp|stp|ldp|bl|cbz|cbnz|svc)\b'
+
+[[rules]]
+kind = 'function'
+pattern = '^\s*([A-Za-z_.$][\w.$]*):'
+
+[[rules]]
+kind = 'comment'
+pattern = '(;.*)$'
+
+[[rules]]
+kind = 'digit'
+pattern = '\b((?:0x)?\d+\.\d+|\d+)'
+
+[[rules]]
+kind = 'string'
+start = '"'
+end = '"'
+escapable = true
+
+[[rules]]
+kind = 'keyword'
+pattern = '(?i)\b(?:mov|add|sub|jmp|call|ret|bss|data|text|section|globl|extern|db|eax|ebx|ecx|edx|esp|ebp|int|xor|imul|inc|jle|cmp|global|section|resb)\b'

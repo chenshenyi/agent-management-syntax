@@ -1,2 +1,83 @@
+# 規則匯出自 synoptic 3.0.2 的內建語言定義。授權：
+#
+# MIT License
+#
+# Copyright (c) 2024 curlpipe
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
 names = ["haskell"]
 extensions = ["hs"]
+
+[[rules]]
+kind = 'attribute'
+start = '\{-#'
+end = '#-\}'
+
+[[rules]]
+kind = 'operator'
+pattern = '::|=>|\+\+|!!|>>=|>>|=<<|<\$>|<\*>|<\$|\$!'
+
+[[rules]]
+kind = 'namespace'
+pattern = '\b([A-Z]\w*(?:\.[A-Z]\w*)*)\.'
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:forall|family|pattern|role|stock|anyclass|via|mdo|rec)\b'
+
+[[rules]]
+kind = 'comment'
+pattern = '(\-\-.*)$'
+
+[[rules]]
+kind = 'comment'
+start = '\{-'
+end = '-\}'
+escapable = true
+
+[[rules]]
+kind = 'string'
+start = '"'
+end = '"'
+escapable = true
+
+[[rules]]
+kind = 'digit'
+pattern = '\b(\d+\.\d+|\d+)'
+
+[[rules]]
+kind = 'boolean'
+pattern = '\b(True|False)\b'
+
+[[rules]]
+kind = 'character'
+pattern = "(?:'[^\\\\]'|'\\\\.')"
+
+[[rules]]
+kind = 'operator'
+pattern = '(?:->|\$|`.*`|<-|<|>|&&|\|\||\\|\:|=|(\+)|(\-)|(\*)|(\s/\s)|\s(//)\s|(%)|(\+=)|(\-=)|(\*=)|(/=)|!|\.|\||(==)|(!=)|(>=)|(<=)|_|(<<)|(>>)|(!)\S|\band\b|\bor\b|\bnot\b)'
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:module|import|as|qualified|hiding|do|case|of|let|in|if|then|else|data|type|newtype|deriving|class|instance|where|foreign|export|ccall|stdcall|capi|prim|safe|unsafe|otherwise|head|tail|last|init|null|length|return|map|filter|foldl|foldr|zip|zipWith|take|drop|reverse|concat|concatMap|maximum|minimum|elem|notElem|sum|array|product|scanl|scanr|replicate|cycle|repeat|iterate|fst|snd|id|Maybe|Either|Bool|Char|String|putStrLn|getLine|Just|Nothing|for|Int|Integer|Float|Double|Ordering|IO|Functor|Applicative|Monad)\b'
+
+[[rules]]
+kind = 'function'
+pattern = '^[a-z][a-zA-Z0-9]*'

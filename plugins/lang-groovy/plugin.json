@@ -1,9 +1,9 @@
 {
-  "protocol": 2,
+  "protocol": 4,
   "name": "lang-groovy",
   "title": "Groovy (Gradle)",
   "description": "Syntax highlighting for Groovy (Gradle)",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "tags": [
     "Syntax highlighting"
   ],

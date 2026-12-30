@@ -1,2 +1,83 @@
+# 規則匯出自 synoptic 3.0.2 的內建語言定義。授權：
+#
+# MIT License
+#
+# Copyright (c) 2024 curlpipe
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
 names = ["pascal", "delphi"]
 extensions = ["pas", "dpr", "lpr"]
+
+[[rules]]
+kind = 'attribute'
+start = '\{\$'
+end = '\}'
+
+[[rules]]
+kind = 'attribute'
+start = '\(\*\$'
+end = '\*\)'
+
+[[rules]]
+kind = 'comment'
+start = '\{'
+end = '\}'
+
+[[rules]]
+kind = 'comment'
+start = '\(\*'
+end = '\*\)'
+
+[[rules]]
+kind = 'comment'
+pattern = '//.*$'
+
+[[rules]]
+kind = 'string'
+start = "'"
+end = "'"
+
+[[rules]]
+kind = 'character'
+pattern = '#(?:\$[\da-fA-F]+|\d+)'
+
+[[rules]]
+kind = 'boolean'
+pattern = '(?i)\b(?:true|false)\b'
+
+[[rules]]
+kind = 'digit'
+pattern = '(?i)\$[\da-f]+\b|%[01]+\b|&[0-7]+\b|\b\d+(?:\.\d+)?(?:e[+-]?\d+)?\b'
+
+[[rules]]
+kind = 'keyword'
+pattern = '(?i)\b(?:and|array|as|asm|begin|case|class|const|constructor|destructor|div|do|downto|else|end|except|exports|file|finalization|finally|for|function|goto|if|implementation|in|inherited|initialization|interface|is|label|library|mod|nil|not|object|of|operator|or|out|packed|procedure|program|property|raise|record|repeat|set|shl|shr|then|threadvar|to|try|type|unit|until|uses|var|while|with|xor)\b'
+
+[[rules]]
+kind = 'operator'
+pattern = ':=|\.\.|<>|<=|>=|[=+*/<>@^-]'
+
+[[rules]]
+kind = 'function'
+pattern = '(?i)\b(?:constructor|destructor|procedure|function)\s+([A-Za-z_][\w.]*)'
+
+[[rules]]
+kind = 'function'
+pattern = '\b([A-Za-z_]\w*)\s*\('

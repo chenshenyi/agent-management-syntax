@@ -1,1 +1,126 @@
+# 規則匯出自 synoptic 3.0.2 的內建語言定義。授權：
+#
+# MIT License
+#
+# Copyright (c) 2024 curlpipe
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
 extensions = ["sass"]
+
+[[rules]]
+kind = 'keyword'
+pattern = '^\s*([=+])[A-Za-z_-]'
+
+[[rules]]
+kind = 'comment'
+pattern = '//.*$'
+
+[[rules]]
+kind = 'reference'
+pattern = '\$[A-Za-z_-][\w-]*'
+
+[[rules]]
+kind = 'keyword'
+pattern = '(?i)@(?:use|forward|mixin|include|extend|function|return|if|else|for|each|while|at-root|debug|warn|error)\b'
+
+[[rules]]
+kind = 'attribute'
+pattern = '%[A-Za-z_-][\w-]*'
+
+[[rules]]
+kind = 'operator'
+pattern = '#\{|[=!<>]='
+
+[[rules]]
+kind = 'string'
+start = "'"
+end = "'"
+escapable = true
+
+[[rules]]
+kind = 'attribute'
+pattern = '@[A-Za-z][\w-]*'
+
+[[rules]]
+kind = 'attribute'
+pattern = '(?:^|[^\w\\-])(--(?:[\w-]|[^\x00-\x7F]|\\(?:[0-9a-fA-F]{1,6}[ \t]?|[^\r\n]))+)'
+
+[[rules]]
+kind = 'attribute'
+pattern = '\.[A-Za-z_-][\w-]*|::?-?[A-Za-z_][\w-]*'
+
+[[rules]]
+kind = 'attribute'
+pattern = '(#[A-Za-z_-][\w-]*)\s*\{'
+
+[[rules]]
+kind = 'digit'
+pattern = '(?i)#(?:[\da-f]{8}|[\da-f]{6}|[\da-f]{4}|[\da-f]{3})\b'
+
+[[rules]]
+kind = 'attribute'
+pattern = '#[A-Za-z_-][\w-]*'
+
+[[rules]]
+kind = 'digit'
+pattern = '(?i)[+-]?(?:\d*\.\d+|\d+)(?:e[+-]?\d+)?(?:%|[a-z]+\b)?'
+
+[[rules]]
+kind = 'function'
+pattern = '([\w-]+)\('
+
+[[rules]]
+kind = 'keyword'
+pattern = '(?:^|[\s{;(])(-?[A-Za-z][\w-]*)\s*:'
+
+[[rules]]
+kind = 'keyword'
+pattern = '(?i)!\s*important\b'
+
+[[rules]]
+kind = 'operator'
+pattern = '[~|^$*]?=|[+>~]'
+
+[[rules]]
+kind = 'comment'
+start = '/\*'
+end = '\*/'
+
+[[rules]]
+kind = 'string'
+start = '"'
+end = '"'
+escapable = true
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:from|to|rotate|none)\b'
+
+[[rules]]
+kind = 'boolean'
+pattern = '\b(true|false)\b'
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:a|abbr|address|area|article|aside|audio|b|base|bdi|bdo|blockquote|body|br|button|canvas|caption|cite|code|col|colgroup|data|datalist|dd|del|details|dfn|dialog|div|dl|dt|em|embed|fieldset|figcaption|figure|footer|form|h1|h2|h3|h4|h5|h6|head|header|hgroup|hr|html|i|iframe|img|input|ins|kbd|label|legend|li|link|main|map|mark|meta|meter|nav|noscript|object|ol|optgroup|option|output|p|param|picture|pre|progress|q|rb|rp|rt|rtc|ruby|s|samp|script|section|select|slot|small|source|span|strong|style|sub|summary|sup|table|tbody|td|template|textarea|tfoot|th|thead|time|title|tr|track|u|ul|var|video|wbr|svg)\b'
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:-webkit-touch-callout|-webkit-user-select|-moz-user-select|-ms-user-select|user-select|transform|border-radius|border-right|border-left|border-top|border-bottom|border|content|display|height|width|margin-top|margin-bottom|margin-left|margin-right|margin|pointer-events|position|top|transform-origin|-moz-appearance|-webkit-appearance|cursor|flex-grow|flex-shrink|font-size|max-height|max-width|min-height|min-width|outline|vertical-align|background-color|background-image|background-position|background-repeat|background-size|background|animation|border-(?:left|right|top|bottom)-color|border-(?:left|right|top|bottom)-radius|border-(?:left|right|top|bottom)-width|border-(?:left|right|top|bottom)-style|align-items|box-shadow|justify-content|line-height|padding|padding-(?:left|bottom|right|top)|font-weight|list-style|box-sizing|text-align|bottom|overflow-x|overflow-y|text-rendering|-moz-osx-font-smoothing|-webkit-font-smoothing|text-size-adjust|font-family|color|text-decoration|font-style|word-wrap|white-space|-webkit-overflow-scrolling|clear|float|overflow|!important|text-transform|clip|visibility|border-color|opacity|flex-wrap|border-(?:top|bottom)-(?:left|right)-radius|z-index|word-break|letter-spacing|text-transform|resize|flex-direction|order|border-style|border-width|text-overflow|flex-basis|-ms-overflow-y|-ms-overflow-x|transition-duration|transition-property|transition-timing-function|(flex)[^-]|-webkit-text-decoration-style|-apple-system|sans-serif|left|right|bottom|top|font|tab-size|text-shadow)\b'

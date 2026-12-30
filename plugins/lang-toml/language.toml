@@ -1,5 +1,84 @@
+# 規則匯出自 synoptic 3.0.2 的內建語言定義。授權：
+#
+# MIT License
+#
+# Copyright (c) 2024 curlpipe
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
 extensions = ["toml", "lock"]
 
-# 沒有自己規則的副檔名借用引擎內建的哪一種
-[like]
-lock = "toml"
+[[rules]]
+kind = 'string'
+start = '"""'
+end = '"""'
+escapable = true
+
+[[rules]]
+kind = 'string'
+start = "'''"
+end = "'''"
+
+[[rules]]
+kind = 'key'
+pattern = '(?:^|[{,])\s*([A-Za-z0-9_-]+(?:\s*\.\s*[A-Za-z0-9_-]+)*)\s*='
+
+[[rules]]
+kind = 'operator'
+pattern = '='
+
+[[rules]]
+kind = 'digit'
+pattern = '\b\d{4}-\d{2}-\d{2}(?:(?:[Tt ]\d{2}:\d{2}:\d{2})(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})?)?\b|\b\d{2}:\d{2}:\d{2}(?:\.\d+)?\b'
+
+[[rules]]
+kind = 'digit'
+pattern = '\b0(?:x[\da-fA-F_]+|o[0-7_]+|b[01_]+)\b'
+
+[[rules]]
+kind = 'string'
+start = '"'
+end = '"'
+escapable = true
+
+[[rules]]
+kind = 'string'
+start = "'"
+end = "'"
+escapable = true
+
+[[rules]]
+kind = 'comment'
+pattern = '(#.*)$'
+
+[[rules]]
+kind = 'boolean'
+pattern = '\b(true|false)\b'
+
+[[rules]]
+kind = 'table'
+pattern = '^(\[.*\])'
+
+[[rules]]
+kind = 'digit'
+pattern = '(?:(?:=|\[|,)\s*(0x[a-fA-F]+)|(?:=|\[|,)\s*(0o[0-7]+)|(?:=|\[|,)\s*(0b[0-1]+)|(?:=|\[|,)\s*((?:\+|-)?[0-9]+(?:\.[0-9]+)?(?:e|E)(?:\+|-)?[0-9]+)|(?:=|\[|,)\s*((?:\+|-)?[0-9_]+(?:\.[0-9]+)?))'
+
+[[rules]]
+kind = 'keyword'
+pattern = '\b(?:inf|nan)\b'
