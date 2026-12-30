@@ -1,2 +1,8 @@
 names = ["ruby"]
-extensions = ["rb"]
+extensions = ["rb", "gemspec", "rake", "rakefile", "gemfile", "podspec"]
+
+# 沒有自己規則的副檔名借用引擎內建的哪一種
+[like]
+rakefile = "rb"
+gemfile = "rb"
+podspec = "rb"

@@ -3,7 +3,7 @@
   "name": "lang-clojure",
   "title": "Clojure",
   "description": "Syntax highlighting for Clojure",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "tags": [
     "Syntax highlighting"
   ],

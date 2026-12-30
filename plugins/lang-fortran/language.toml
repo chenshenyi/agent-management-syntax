@@ -1,2 +1,2 @@
 names = ["fortran"]
-extensions = ["f90"]
+extensions = ["f90", "f", "for", "ftn", "f77", "f95", "f03", "f08", "f18"]

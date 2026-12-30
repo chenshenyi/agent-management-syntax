@@ -32,4 +32,4 @@ pattern = '\b(Nat|Int|Real|Bool|Prop|Type|Sort|String|List|Array|Option|Unit|Fin
 
 [[keywords]]
 kind = "digit"
-pattern = '\b[0-9]+(\.[0-9]+)?\b'
+pattern = '\b[0-9]+(?:\.[0-9]+)?\b'

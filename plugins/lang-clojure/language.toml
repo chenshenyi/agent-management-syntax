@@ -1,2 +1,2 @@
 names = ["clojure"]
-extensions = ["clj"]
+extensions = ["clj", "cljs", "cljc", "edn"]

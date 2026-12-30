@@ -1,2 +1,2 @@
 names = ["erlang"]
-extensions = ["erl"]
+extensions = ["erl", "hrl", "escript"]

@@ -1,2 +1,2 @@
 names = ["groovy"]
-extensions = ["gradle"]
+extensions = ["gradle", "groovy", "gvy"]

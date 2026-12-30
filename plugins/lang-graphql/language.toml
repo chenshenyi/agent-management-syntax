@@ -1,1 +1,1 @@
-extensions = ["graphql"]
+extensions = ["graphql", "gql"]

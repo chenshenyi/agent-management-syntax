@@ -3,7 +3,7 @@
   "name": "lang-nim",
   "title": "Nim",
   "description": "Syntax highlighting for Nim",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "tags": [
     "Syntax highlighting"
   ],

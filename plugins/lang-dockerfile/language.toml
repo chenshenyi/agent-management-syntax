@@ -1,2 +1,2 @@
 names = ["docker"]
-extensions = ["dockerfile"]
+extensions = ["dockerfile", "containerfile"]

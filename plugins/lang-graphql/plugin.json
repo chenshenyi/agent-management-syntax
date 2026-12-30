@@ -3,7 +3,7 @@
   "name": "lang-graphql",
   "title": "GraphQL",
   "description": "Syntax highlighting for GraphQL",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "tags": [
     "Syntax highlighting"
   ],

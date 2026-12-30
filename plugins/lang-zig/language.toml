@@ -1,1 +1,1 @@
-extensions = ["zig"]
+extensions = ["zig", "zon"]

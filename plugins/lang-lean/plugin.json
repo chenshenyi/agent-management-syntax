@@ -3,7 +3,7 @@
   "name": "lang-lean",
   "title": "Lean 4",
   "description": "Syntax highlighting for Lean 4",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "tags": [
     "Syntax highlighting"
   ],

@@ -1,1 +1,1 @@
-extensions = ["nim"]
+extensions = ["nim", "nims", "nimble"]

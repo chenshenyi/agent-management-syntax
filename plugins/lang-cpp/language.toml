@@ -1,2 +1,2 @@
 names = ["c++"]
-extensions = ["cpp", "hpp", "cc", "cxx", "hh"]
+extensions = ["cpp", "hpp", "cc", "cxx", "hh", "hxx", "ixx"]

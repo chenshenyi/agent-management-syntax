@@ -3,7 +3,7 @@
   "name": "lang-ocaml",
   "title": "OCaml",
   "description": "Syntax highlighting for OCaml",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "tags": [
     "Syntax highlighting"
   ],

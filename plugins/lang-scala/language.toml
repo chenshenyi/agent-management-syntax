@@ -1,1 +1,1 @@
-extensions = ["scala"]
+extensions = ["scala", "sc"]

@@ -3,7 +3,7 @@
   "name": "lang-scala",
   "title": "Scala",
   "description": "Syntax highlighting for Scala",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "tags": [
     "Syntax highlighting"
   ],

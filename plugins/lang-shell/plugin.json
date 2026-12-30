@@ -3,7 +3,7 @@
   "name": "lang-shell",
   "title": "Shell",
   "description": "Syntax highlighting for Shell",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "tags": [
     "Syntax highlighting"
   ],

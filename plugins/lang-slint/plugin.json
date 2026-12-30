@@ -3,7 +3,7 @@
   "name": "lang-slint",
   "title": "Slint",
   "description": "Syntax highlighting for Slint",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "tags": [
     "Syntax highlighting"
   ],
