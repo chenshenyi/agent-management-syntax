@@ -1,0 +1,24 @@
+{
+  "protocol": 4,
+  "name": "lang-nginx",
+  "title": "Nginx",
+  "description": "Syntax highlighting for Nginx",
+  "version": "0.1.0",
+  "tags": [
+    "Syntax highlighting"
+  ],
+  "locales": {
+    "zh-Hant": "locales/zh-Hant.toml",
+    "zh-Hans": "locales/zh-Hans.toml"
+  },
+  "level": "data",
+  "language": "language.toml",
+  "requires": [
+    {
+      "name": "highlight"
+    }
+  ],
+  "contributes": [
+    "language"
+  ]
+}

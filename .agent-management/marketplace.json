@@ -545,6 +545,26 @@
       }
     },
     {
+      "name": "lang-meson",
+      "source": "./plugins/lang-meson",
+      "category": "language",
+      "description": "Syntax highlighting for Meson",
+      "locales": {
+        "zh-Hant": "Meson 的語法上色",
+        "zh-Hans": "Meson 的语法高亮"
+      }
+    },
+    {
+      "name": "lang-nginx",
+      "source": "./plugins/lang-nginx",
+      "category": "language",
+      "description": "Syntax highlighting for Nginx",
+      "locales": {
+        "zh-Hant": "Nginx 的語法上色",
+        "zh-Hans": "Nginx 的语法高亮"
+      }
+    },
+    {
       "name": "lang-nim",
       "source": "./plugins/lang-nim",
       "category": "language",
